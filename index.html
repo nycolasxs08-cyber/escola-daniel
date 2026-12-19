@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Diário escolar · Colégio Batista de Itaitinga</title>
 <link rel="icon" href="crest.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,16 +39,16 @@
    <p>Profª Terezinha Alves · Diário escolar <span id="anoTxt"></span></p>
   </div>
   <div class="turnos"><span class="chip">Manhã <b>7:00–11:00</b></span><span class="chip">Tarde <b>13:00–17:00</b></span></div>
+  <div class="who"><span id="whoMail"></span><button class="sair" id="sair" type="button">Sair</button></div>
  </div>
 </header>
 
 <nav><div class="wrap">
- <a href="#inicio" data-v="inicio"><svg><use href="#i-cross"/></svg>Início</a>
- <a href="#notas" data-v="notas"><svg><use href="#i-book"/></svg>Notas</a>
- <a href="#frequencia" data-v="frequencia"><svg><use href="#i-tree"/></svg>Frequência</a>
- <a href="#boletim" data-v="boletim"><svg><use href="#i-mount"/></svg>Boletim</a>
- <a href="#cadastros" data-v="cadastros"><svg><use href="#i-gear"/></svg>Cadastros</a>
- <span class="who"><span id="whoMail"></span><button class="btn sm ghost" id="sair" type="button">Sair</button></span>
+ <a href="#inicio" data-v="inicio"><svg><use href="#i-cross"/></svg><span>Início</span></a>
+ <a href="#notas" data-v="notas"><svg><use href="#i-book"/></svg><span>Notas</span></a>
+ <a href="#frequencia" data-v="frequencia"><svg><use href="#i-tree"/></svg><span>Frequência</span></a>
+ <a href="#boletim" data-v="boletim"><svg><use href="#i-mount"/></svg><span>Boletim</span></a>
+ <a href="#cadastros" data-v="cadastros"><svg><use href="#i-gear"/></svg><span>Cadastros</span></a>
 </div></nav>
 
 <main><div class="wrap">
@@ -105,6 +105,7 @@
   <div class="card" style="padding:8px">
    <div class="scroll" id="notasBox"></div>
   </div>
+  <p class="note mob-only">Deslize a tabela para o lado para ver as médias.</p>
   <div class="legend" id="pesoLeg"></div>
  </section>
 
@@ -122,6 +123,7 @@
    <button class="btn or" type="submit">Registrar aula</button>
   </form>
   <div class="card" style="padding:8px"><div class="scroll" id="freqBox"></div></div>
+  <p class="note mob-only">Deslize a tabela para o lado para ver o total de faltas.</p>
  </section>
 
  <!-- BOLETIM -->
