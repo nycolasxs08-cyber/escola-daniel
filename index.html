@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diário escolar · Colégio Batista de Itaitinga</title>
+<link rel="icon" href="crest.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section id="login">
+ <form class="lbox" id="loginForm">
+  <img src="crest.jpg" alt="Brasão do Colégio Batista de Itaitinga">
+  <h2>Diário escolar</h2>
+  <p class="note" style="margin:0">Entre com o e-mail e a senha cadastrados pela secretaria.</p>
+  <label class="f">E-mail<input type="email" id="lgEmail" autocomplete="username" required></label>
+  <label class="f">Senha<input type="password" id="lgSenha" autocomplete="current-password" required></label>
+  <button class="btn or" type="submit" id="lgBtn">Entrar</button>
+  <p class="lerr" id="lgErr" role="alert"></p>
+ </form>
+</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-cross" viewBox="0 0 24 24"><path d="M11 2h2v6h5v2h-5v12h-2V10H6V8h5z" fill="currentColor"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5c3-1 6-1 9 1v14c-3-2-6-2-9-1zM22 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+ <symbol id="i-tree" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v11M8 22h8M12 14l-3-3M12 13l3-2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="i-mount" viewBox="0 0 24 24"><path d="M2 20 10 6l4 7 2-3 6 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top">
+ <svg class="laurel" viewBox="0 0 200 200" aria-hidden="true"><g fill="#fff"><ellipse cx="40" cy="150" rx="9" ry="20" transform="rotate(-40 40 150)"/><ellipse cx="28" cy="120" rx="9" ry="20" transform="rotate(-20 28 120)"/><ellipse cx="24" cy="88" rx="9" ry="20" transform="rotate(-5 24 88)"/><ellipse cx="30" cy="56" rx="9" ry="20" transform="rotate(12 30 56)"/><ellipse cx="160" cy="150" rx="9" ry="20" transform="rotate(40 160 150)"/><ellipse cx="172" cy="120" rx="9" ry="20" transform="rotate(20 172 120)"/><ellipse cx="176" cy="88" rx="9" ry="20" transform="rotate(5 176 88)"/><ellipse cx="170" cy="56" rx="9" ry="20" transform="rotate(-12 170 56)"/><ellipse cx="70" cy="172" rx="9" ry="20" transform="rotate(-65 70 172)"/><ellipse cx="130" cy="172" rx="9" ry="20" transform="rotate(65 130 172)"/></g></svg>
+ <div class="wrap">
+  <div class="badge"><img alt="Brasão do Colégio Batista de Itaitinga" src="crest.jpg"></div>
+  <div class="brand">
+   <h1>Colégio Batista de Itaitinga</h1>
+   <p>Profª Terezinha Alves · Diário escolar <span id="anoTxt"></span></p>
+  </div>
+  <div class="turnos"><span class="chip">Manhã <b>7:00–11:00</b></span><span class="chip">Tarde <b>13:00–17:00</b></span></div>
+ </div>
+</header>
+
+<nav><div class="wrap">
+ <a href="#inicio" data-v="inicio"><svg><use href="#i-cross"/></svg>Início</a>
+ <a href="#notas" data-v="notas"><svg><use href="#i-book"/></svg>Notas</a>
+ <a href="#frequencia" data-v="frequencia"><svg><use href="#i-tree"/></svg>Frequência</a>
+ <a href="#boletim" data-v="boletim"><svg><use href="#i-mount"/></svg>Boletim</a>
+ <a href="#cadastros" data-v="cadastros"><svg><use href="#i-gear"/></svg>Cadastros</a>
+ <span class="who"><span id="whoMail"></span><button class="btn sm ghost" id="sair" type="button">Sair</button></span>
+</div></nav>
+
+<main><div class="wrap">
+ <div class="banner" id="banner"></div>
+
+ <!-- INÍCIO -->
+ <section class="view" id="v-inicio">
+  <div class="hero">
+   <div class="welcome">
+    <div>
+     <h2 id="saud">Bom dia, professor(a)!</h2>
+     <blockquote>“Instrui o menino no caminho em que deve andar, e, até quando envelhecer, não se desviará dele.”<cite>Provérbios 22:6</cite></blockquote>
+    </div>
+    <div class="quad" aria-hidden="true">
+     <span style="background:#ffffff26;color:#fff"><svg><use href="#i-cross"/></svg></span>
+     <span style="background:#fff;color:#312783"><svg><use href="#i-mount"/></svg></span>
+     <span style="background:#fff;color:#6a4a2a"><svg style="color:#5aa33a"><use href="#i-tree"/></svg></span>
+     <span style="background:var(--or);color:#fff"><svg><use href="#i-book"/></svg></span>
+    </div>
+   </div>
+   <div class="side">
+    <div class="stats">
+     <div class="stat"><b id="sAl">–</b><span>Alunos</span></div>
+     <div class="stat"><b id="sTu">–</b><span>Turmas</span></div>
+     <div class="stat"><b id="sDi">–</b><span>Disciplinas</span></div>
+    </div>
+    <div class="card" style="flex:1">
+     <h3 style="font-size:22px">Alunos que precisam de atenção</h3>
+     <p class="note" style="margin:4px 0 0">Média do bimestre abaixo de <span class="mMin">6,0</span> ou frequência abaixo de <span class="fMin">75</span>%.</p>
+     <ul class="tlist alert" id="atencao"></ul>
+    </div>
+   </div>
+  </div>
+  <div class="grid2">
+   <div class="card turno-card"><h3>Manhã <small>7:00 às 11:00</small></h3><ul class="tlist" id="tl-manha"></ul></div>
+   <div class="card turno-card"><h3>Tarde <small>13:00 às 17:00</small></h3><ul class="tlist" id="tl-tarde"></ul></div>
+  </div>
+ </section>
+
+ <!-- NOTAS -->
+ <section class="view" id="v-notas">
+  <div class="sec-h"><div><h2>Lançamento de notas</h2><p>Digite a nota (0 a 10) e saia do campo: salva na hora e as médias se atualizam.</p></div></div>
+  <div class="filters">
+   <label class="f">Turma<select id="nTurma"></select></label>
+   <label class="f">Disciplina<select id="nDisc"></select></label>
+   <label class="f">Bimestre<select id="nBim"><option value="1">1º bimestre</option><option value="2">2º bimestre</option><option value="3">3º bimestre</option><option value="4">4º bimestre</option></select></label>
+  </div>
+  <form class="addbar" id="addAval">
+   <label class="f">Tipo<select id="aTipo"><option value="diaria">Diária (atividade, participação…)</option><option value="parcial">Parcial</option><option value="bimestral">Prova bimestral</option></select></label>
+   <label class="f" style="flex:1 1 200px">Descrição<input type="text" id="aTit" placeholder="Ex.: Atividade de casa, Prova parcial 1"></label>
+   <label class="f">Data<input type="date" id="aData"></label>
+   <button class="btn or" type="submit">Adicionar avaliação</button>
+  </form>
+  <div class="card" style="padding:8px">
+   <div class="scroll" id="notasBox"></div>
+  </div>
+  <div class="legend" id="pesoLeg"></div>
+ </section>
+
+ <!-- FREQUÊNCIA -->
+ <section class="view" id="v-frequencia">
+  <div class="sec-h"><div><h2>Frequência</h2><p>Registre a aula e toque em <b>F</b> para marcar a falta do aluno.</p></div></div>
+  <div class="filters">
+   <label class="f">Turma<select id="fTurma"></select></label>
+   <label class="f">Disciplina<select id="fDisc"></select></label>
+   <label class="f">Bimestre<select id="fBim"><option value="1">1º bimestre</option><option value="2">2º bimestre</option><option value="3">3º bimestre</option><option value="4">4º bimestre</option></select></label>
+  </div>
+  <form class="addbar" id="addAula">
+   <label class="f">Data da aula<input type="date" id="auData"></label>
+   <label class="f">Nº de aulas (horários)<input type="number" id="auQtd" min="1" max="6" value="1" style="width:110px"></label>
+   <button class="btn or" type="submit">Registrar aula</button>
+  </form>
+  <div class="card" style="padding:8px"><div class="scroll" id="freqBox"></div></div>
+ </section>
+
+ <!-- BOLETIM -->
+ <section class="view" id="v-boletim">
+  <div class="sec-h"><div><h2>Boletim do aluno</h2><p>Médias por bimestre, média final, faltas e situação em todas as disciplinas.</p></div></div>
+  <div class="filters">
+   <label class="f">Turma<select id="bTurma"></select></label>
+   <label class="f">Aluno<select id="bAluno"></select></label>
+   <button class="btn ghost" id="bCopy" type="button">Copiar boletim</button>
+  </div>
+  <div class="card" id="bolBox"></div>
+ </section>
+
+ <!-- CADASTROS -->
+ <section class="view" id="v-cadastros">
+  <div class="sec-h"><div><h2>Cadastros</h2><p>Turmas, alunos, disciplinas e as regras de cálculo da média.</p></div></div>
+  <div class="tabs2" id="cTabs">
+   <button data-c="alunos" class="on" type="button">Alunos</button>
+   <button data-c="turmas" type="button">Turmas</button>
+   <button data-c="disciplinas" type="button">Disciplinas</button>
+   <button data-c="regras" type="button">Regras da média</button>
+  </div>
+  <div class="card c-pane" id="c-alunos">
+   <form class="addbar" id="addAluno">
+    <label class="f" style="flex:1 1 220px">Nome do aluno<input type="text" id="alNome" required></label>
+    <label class="f">Turma<select id="alTurma"></select></label>
+    <label class="f">Matrícula<input type="text" id="alMat" style="width:130px"></label>
+    <button class="btn or" type="submit">Cadastrar aluno</button>
+   </form>
+   <div class="filters"><label class="f">Mostrar turma<select id="alFiltro"></select></label><label class="f" style="flex:1 1 200px">Buscar<input type="text" id="alBusca" placeholder="Nome do aluno"></label></div>
+   <div class="rows" id="alList"></div>
+  </div>
+  <div class="card c-pane" id="c-turmas" hidden>
+   <form class="addbar" id="addTurma">
+    <label class="f" style="flex:1 1 200px">Nome da turma<input type="text" id="tuNome" placeholder="Ex.: 6º Ano A" required></label>
+    <label class="f">Turno<select id="tuTurno"><option value="manha">Manhã (7:00–11:00)</option><option value="tarde">Tarde (13:00–17:00)</option></select></label>
+    <button class="btn or" type="submit">Criar turma</button>
+   </form>
+   <div class="rows" id="tuList"></div>
+  </div>
+  <div class="card c-pane" id="c-disciplinas" hidden>
+   <form class="addbar" id="addDisc">
+    <label class="f" style="flex:1 1 220px">Disciplina<input type="text" id="diNome" placeholder="Ex.: Matemática" required></label>
+    <label class="f" style="flex:1 1 180px">Professor(a)<input type="text" id="diProf"></label>
+    <button class="btn or" type="submit">Adicionar disciplina</button>
+   </form>
+   <div class="rows" id="diList"></div>
+  </div>
+  <div class="card c-pane" id="c-regras" hidden>
+   <form id="cfgForm" class="filters" style="margin:0">
+    <label class="f">Ano letivo<input type="number" id="cfAno" style="width:110px"></label>
+    <label class="f">Média para aprovação<input type="number" id="cfMedia" step="0.5" min="0" max="10" style="width:120px"></label>
+    <label class="f">Frequência mínima (%)<input type="number" id="cfFreq" min="0" max="100" style="width:120px"></label>
+    <label class="f">Peso das diárias<input type="number" id="cfPD" min="0" step="1" style="width:110px"></label>
+    <label class="f">Peso das parciais<input type="number" id="cfPP" min="0" step="1" style="width:110px"></label>
+    <label class="f">Peso da bimestral<input type="number" id="cfPB" min="0" step="1" style="width:110px"></label>
+    <button class="btn" type="submit">Salvar regras</button>
+   </form>
+   <p class="note">Média do bimestre = (média das diárias × peso + média das parciais × peso + prova bimestral × peso) ÷ soma dos pesos. Se um tipo ainda não tem nota, ele fica de fora do cálculo. A média final é a média dos bimestres lançados.</p>
+  </div>
+ </section>
+</div></main>
+
+<footer><div class="wrap"><span>Colégio Batista de Itaitinga · Profª Terezinha Alves</span><span>“O temor do Senhor é o princípio da sabedoria.” Pv 1:7</span></div></footer>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
